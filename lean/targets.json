@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261216-123046-7D57-ErdosSzekeresProductsSuperpolynomialLowerBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "adb9d716f19040d380a3186d5defa9b16a705493c643c5faefb4beb8945cc75a",
+      "source": {
+        "revision": "a2f9d8e8d5af5232bdad752eeb2a667813d0dd9f",
+        "path": "README.md",
+        "sha256": "2954d0eb66d9951af16a13421f609f6302070e5278a0948158340599410ee94b",
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Part I, Problem 22, printed page 234, second clause of the sentence beginning “It is quite possible”, after equation I.22.2.",
+        "prior_credit": "Erdős restated this conjecture in 1964. Tang improved the known general lower bound in 2026 to twice the square root of the number of factors."
+      },
+      "reading": {
+        "en": {
+          "statement": "For the allowed exponent tuples, define the unit-circle maximum modulus and its uniform lower threshold by\n\n$$\nM(a_1,\\ldots,a_n)=\\max_{|z|=1}\\left|\\prod_{i=1}^{n}(1-z^{a_i})\\right|,\n\\qquad\nf(n)=\\inf_{1\\le a_1\\le\\cdots\\le a_n} M(a_1,\\ldots,a_n).\n$$\nThus $f(n)$ is the greatest lower bound that holds for the maximum modulus of every allowed tuple.\n\nFor every positive integer $k$, does there exist an integer $N_k\\ge 0$ such that for every integer $n>N_k$ we have $f(n)>n^k$?",
+          "title": "Erdős–Szekeres products and a superpolynomial lower bound",
+          "value": "Specify the eventual growth required for each fixed power, with a separate threshold allowed for each power."
+        },
+        "zh": {
+          "statement": "对允许的指数序列，定义单位圆上的最大模及其统一下界\n\n$$\nM(a_1,\\ldots,a_n)=\\max_{|z|=1}\\left|\\prod_{i=1}^{n}(1-z^{a_i})\\right|,\n\\qquad\nf(n)=\\inf_{1\\le a_1\\le\\cdots\\le a_n} M(a_1,\\ldots,a_n).\n$$\n因此 $f(n)$ 是所有允许序列的最大模的下确界。\n\n对每个正整数 $k$，是否都存在整数 $N_k\\ge 0$，使得对每个整数 $n>N_k$ 均有 $f(n)>n^k$？",
+          "title": "埃尔德什–塞凯赖什乘积的超多项式下界",
+          "value": "精确刻画超过每个固定幂的最终增长要求，并保留随幂次变化的起始阈值。"
+        }
+      }
+    }
+  }
 }
