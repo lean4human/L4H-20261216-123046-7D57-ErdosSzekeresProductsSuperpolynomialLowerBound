@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "M(a_1,\\ldots,a_n)=\\max_{|z|=1}\\left|\\prod_{i=1}^{n}(1-z^{a_i})\\right|,",
+      "id": "unit-circle-maximum",
+      "lean_fragment": "noncomputable def erdosSzekeresProductMax {n : ℕ} (a : Fin n → ℕ) : ℝ :=\n  sSup {r : ℝ | ∃ z : ℂ, ‖z‖ = 1 ∧ r = ‖∏ i : Fin n, (1 - z ^ (a i))‖}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "f(n)=\\inf_{1\\le a_1\\le\\cdots\\le a_n} M(a_1,\\ldots,a_n).",
+      "id": "uniform-infimum",
+      "lean_fragment": "noncomputable def erdosSzekeresThreshold (n : ℕ) : ℝ :=\n  sInf {r : ℝ | ∃ a : Fin n → ℕ,\n    (∀ i, 0 < a i) ∧ Monotone a ∧ r = erdosSzekeresProductMax a}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $n\\ge 1$ be an integer. The exponents are positive integers with $1\\le a_1\\le\\cdots\\le a_n$, so repetitions are allowed. The variable $z$ is complex.",
+      "id": "admissible-tuples",
+      "lean_fragment": "(∀ i, 0 < a i) ∧ Monotone a ∧ r = erdosSzekeresProductMax a}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every positive integer $k$, does there exist an integer $N_k\\ge 0$ such that for every integer $n>N_k$ we have $f(n)>n^k$?",
+      "id": "each-power-eventually",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ k : ℕ, 0 < k → ∃ N : ℕ, ∀ n : ℕ, N < n → (n : ℝ) ^ k < erdosSzekeresThreshold n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d5d05913ed61db1060ace2c92123e2ba7180fe81",
+  "reading": {
+    "en": {
+      "contribution": "The Lean statement preserves all positive powers, the threshold that may depend on the chosen power, and the same class of exponent tuples.",
+      "credit": "Paul Erdős raised the question in 1961 and restated it in 1964. Quanyu Tang improved the known general lower bound to twice the square root of the number of factors.",
+      "motivation": "Ask whether the smallest possible maximum modulus on the unit circle eventually exceeds each fixed power of the number of factors.",
+      "statement": "For the allowed exponent tuples, define the unit-circle maximum modulus and its uniform lower threshold by\n\n$$\nM(a_1,\\ldots,a_n)=\\max_{|z|=1}\\left|\\prod_{i=1}^{n}(1-z^{a_i})\\right|,\n\\qquad\nf(n)=\\inf_{1\\le a_1\\le\\cdots\\le a_n} M(a_1,\\ldots,a_n).\n$$\nThus $f(n)$ is the greatest lower bound that holds for the maximum modulus of every allowed tuple.\n\nFor every positive integer $k$, does there exist an integer $N_k\\ge 0$ such that for every integer $n>N_k$ we have $f(n)>n^k$?",
+      "title": "Erdős–Szekeres products and a superpolynomial lower bound"
+    },
+    "zh": {
+      "contribution": "Lean 命题保留任意正整数幂、依赖该幂的起始阈值，以及允许重复指数的同一候选范围。",
+      "credit": "保罗·埃尔德什于 1961 年提出这个问题，1964 年重申。唐全宇把已知的一般下界改进到因子数平方根的两倍。",
+      "motivation": "考察单位圆最大模的统一下确界是否最终超过因子数的每个固定幂。",
+      "statement": "对允许的指数序列，定义单位圆上的最大模及其统一下界\n\n$$\nM(a_1,\\ldots,a_n)=\\max_{|z|=1}\\left|\\prod_{i=1}^{n}(1-z^{a_i})\\right|,\n\\qquad\nf(n)=\\inf_{1\\le a_1\\le\\cdots\\le a_n} M(a_1,\\ldots,a_n).\n$$\n因此 $f(n)$ 是所有允许序列的最大模的下确界。\n\n对每个正整数 $k$，是否都存在整数 $N_k\\ge 0$，使得对每个整数 $n>N_k$ 均有 $f(n)>n^k$？",
+      "title": "埃尔德什–塞凯赖什乘积的超多项式下界"
+    }
+  },
+  "repository": "lean4human/L4H-20261216-123046-7D57-ErdosSzekeresProductsSuperpolynomialLowerBound",
+  "review_scope": {
+    "boundary_cases": "阈值 N 为自然数，N < n 使 n 为正并允许 N=0。aᵢ=aⱼ 合法，零指数和负指数均不进入候选集合。",
+    "correspondence": {
+      "conclusion": "对每个正整数 k，存在允许依赖 k 的自然数阈值 N，使每个 n>N 都满足 n^k<f(n)。",
+      "correspondence": "Lean 用 Fin n 上的函数编码指数列。单位圆由 ‖z‖=1 表示，sSup 和 sInf 对应两层极值。顶层量词及严格不等号方向与双语题面一致。",
+      "definitions": "先对固定指数列取单位圆最大模，再对全部合法指数列取下确界，允许指数重复。",
+      "hypotheses": "指数元组是 Fin n → ℕ，按索引非递减且各项严格为正。复数变量在单位圆，内层模和外层阈值取实数。乘积恰有 n 个因子。",
+      "reviewer": "site-review-lXIxZPH6KuySlMbSesmv0RgN3eaHZ0MiuAwfdm_7D14",
+      "scope": "覆盖 I.22 后半句，并经作者 1964 年重述确认。精确保留每个幂的起始阈值。原先估计 f(n) 精确增长阶的广义提问另有出处。",
+      "source_statement": "第 I 部分第 22 题，印本第 234 页，式 I.22.2 后以 “It is quite possible” 起首的一句。 后半句写明 f(n)>n^k for every k if n>n₀(k)。Erdős 1964 年第 54 页末重列定义，第 55 页首以 “undoubtedly” 重申命题。正整数幂足以表达任意固定正实幂，因为可取不小于该实数的整数幂。"
+    },
+    "dependencies": "冻结目标导入 Mathlib。它使用自然数索引、复数幂和范数、有限乘积及实数的条件完备序。文献结果用来说明解答状态。",
+    "domains": "指数元组是 Fin n → ℕ，按索引非递减且各项严格为正。复数变量在单位圆，内层模和外层阈值取实数。乘积恰有 n 个因子。",
+    "nonvacuity": "任意 n 可取全一指数列，单位圆含 z=1 及 z=−1。内层有界且最大值非负，外层由 0 给出下界。",
+    "preparer": "site-publication-d5d05913ed61db1060ace2c92123e2ba7180fe81",
+    "reviewer": "site-review-lXIxZPH6KuySlMbSesmv0RgN3eaHZ0MiuAwfdm_7D14",
+    "source_sha256": "3efa186c044fa7b0ffd8d4fec0569ad24504ca7dce4c113403b59e3fc652a31b",
+    "target_digest": "adb9d716f19040d380a3186d5defa9b16a705493c643c5faefb4beb8945cc75a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "Part I, Problem 22, printed page 234, second clause of the sentence beginning “It is quite possible”, after equation I.22.2.",
+    "path": "README.md",
+    "prior_credit": "Erdős restated this conjecture in 1964. Tang improved the known general lower bound in 2026 to twice the square root of the number of factors.",
+    "revision": "d5d05913ed61db1060ace2c92123e2ba7180fe81",
+    "sha256": "3efa186c044fa7b0ffd8d4fec0569ad24504ca7dce4c113403b59e3fc652a31b"
+  },
+  "source_digest": "3efa186c044fa7b0ffd8d4fec0569ad24504ca7dce4c113403b59e3fc652a31b",
+  "sources": {
+    "README.md": {
+      "sha256": "3efa186c044fa7b0ffd8d4fec0569ad24504ca7dce4c113403b59e3fc652a31b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\n/-- The maximum modulus on the unit circle for a fixed exponent tuple.\nThe supremum is attained by continuity on the compact unit circle. -/\nnoncomputable def erdosSzekeresProductMax {n : ℕ} (a : Fin n → ℕ) : ℝ :=\n  sSup {r : ℝ | ∃ z : ℂ, ‖z‖ = 1 ∧ r = ‖∏ i : Fin n, (1 - z ^ (a i))‖}\n\n/-- The greatest uniform lower bound on those maxima over the allowed tuples. -/\nnoncomputable def erdosSzekeresThreshold (n : ℕ) : ℝ :=\n  sInf {r : ℝ | ∃ a : Fin n → ℕ,\n    (∀ i, 0 < a i) ∧ Monotone a ∧ r = erdosSzekeresProductMax a}\n\n/-- The all-powers lower bound proposed in Erdős (1961), I.22, and restated in 1964. -/\ndef wishpool_target_prop : Prop :=\n  ∀ k : ℕ, 0 < k → ∃ N : ℕ, ∀ n : ℕ, N < n → (n : ℝ) ^ k < erdosSzekeresThreshold n\n",
+    "state": "preparing",
+    "target_digest": "adb9d716f19040d380a3186d5defa9b16a705493c643c5faefb4beb8945cc75a"
+  },
+  "target_id": "proposition"
+}

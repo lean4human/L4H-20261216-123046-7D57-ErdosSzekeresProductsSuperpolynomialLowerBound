@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "z=1 属于单位圆，即使某个因素为零也仍在最大值的定义域内。",
+      "clause": "unit-circle-maximum",
+      "conclusion": "当前条款定义每一个候选指数列的最大模，供外层阈值统一使用。",
+      "definitions": "复数有限乘积后取范数，再对所得实数值集合取 sSup。紧性与连续性使它等于所写最大值。",
+      "dependencies": "使用 Mathlib 的复数范数和自然数幂、有限乘积、实数上确界。",
+      "hypotheses": "复数单位圆由范数等于一限定。指数列的正性和单调性在外层定义施加。",
+      "nonvacuity": "单位圆包含 z=1 和 z=−1，连续范数在紧单位圆上存在最大值。",
+      "quantifiers": "对每个固定长度和固定指数列，内层遍历所有满足复数范数为一的 z。",
+      "scope_and_credit": "该最大模定义见 Erdős 1961 年 I.22，也见 Erdős 与 Szekeres 1959 年第 29 页。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "外层没有固定指数上限，且单调序列允许相邻指数相等。",
+      "clause": "uniform-infimum",
+      "conclusion": "结果是仅依赖 n 的统一阈值，严格下界在这同一实数上比较。",
+      "definitions": "sInf 取合法最大模集合的最大统一下界。有限生成的消去格论证给出原文 min 的取得。",
+      "dependencies": "外层依赖上一条最大模和实数下确界。Atkinson 式 (2) 也明确采用最大统一下界。",
+      "hypotheses": "集合推导式同时要求各指数为正和单调，两项都随候选列逐一核对。",
+      "nonvacuity": "全一列是每个长度的合法见证，最大模为非负实数，令外层 sInf 有明确定义。",
+      "quantifiers": "外层遍历固定长度 n 的所有合法指数列，每一列贡献一个最大模。",
+      "scope_and_credit": "原文的 min 按同一候选集解释。排列有限乘积的因子保留其值和每个指数的重数。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "全一序列和 n=1 都是允许的边界。顶层条件自动排除 n=0。",
+      "clause": "admissible-tuples",
+      "conclusion": "固定长度的候选域与印本假设一致。顶层的 N < n 对应题面要求的正长度。",
+      "definitions": "n 为有限积的索引数。指数域是自然数，加逐项严格正性正好得到正整数。",
+      "dependencies": "Fin 的自然顺序、函数 Monotone 与自然数上的严格序来自 Mathlib。",
+      "hypotheses": "0 < a i 实现下界 1，Monotone 实现弱递增，所以重复指数作为多个因子保留。",
+      "nonvacuity": "对每个正长度，常值一的函数同时满足正性和单调性。",
+      "quantifiers": "正性须对 Fin n 的全部索引成立，Monotone 比较所有按索引有序的对。",
+      "scope_and_credit": "Erdős 1961 年第 234 页和 1959 年论文的开场都明确使用弱序与正整数。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "包括 k=1，排除 n=N。任意正实幂可被某个正整数幂控制，因此无需另加实幂量词。",
+      "clause": "each-power-eventually",
+      "conclusion": "Lean 的 n^k < f(n) 是原文 f(n)>n^k 的严格不等式，保留了最终成立的要求。",
+      "definitions": "(n : ℝ) ^ k 为自然数指数的实值幂，与同一 erdosSzekeresThreshold 比较。",
+      "dependencies": "依赖前述 erdosSzekeresThreshold，以及 Mathlib 上的自然数幂和实数严格序。",
+      "hypotheses": "0 < k 限定正整数幂，N < n 使 n 为正，同时保留阈值对 k 的依赖。",
+      "nonvacuity": "取 k=1 即有一个应验收的幂，任给阈值 N 时 N+1 确保确有长度需要比较。",
+      "quantifiers": "对每个正整数 k 可另选一个自然数阈值 N，随后要求每个 n>N 都满足该次幂下界。",
+      "scope_and_credit": "归属于 Erdős 1961 年 I.22 后半句，1964 年第 55 页确认为猜想。Tang 的平方根下界只给部分进展。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7641a32d096c2c1e6ec1d82e055b45598a7a3c609c01302daf4e3ecc0e52e664",
+  "repository": "lean4human/L4H-20261216-123046-7D57-ErdosSzekeresProductsSuperpolynomialLowerBound",
+  "reviewer_operation": "site-review-lXIxZPH6KuySlMbSesmv0RgN3eaHZ0MiuAwfdm_7D14",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "后半句写明 f(n)>n^k for every k if n>n₀(k)。Erdős 1964 年第 54 页末重列定义，第 55 页首以 “undoubtedly” 重申命题。正整数幂足以表达任意固定正实幂，因为可取不小于该实数的整数幂。 对每个正整数 k，存在允许依赖 k 的自然数阈值 N，使每个 n>N 都满足 n^k<f(n)。 对固定指数列，单位圆非空且紧，乘积模连续，故 sSup 取得。外层候选非空且有下界 0，排序保留乘积和重复次数。原文写 min，Atkinson 式 (2) 与 Belov–Konyagin 第 1129 页明确使用下确界。外层下确界亦可证明取得。取使最大模趋于下确界的指数列序列，把各列的单参数子群 H_j={(z^a₁,…,z^aₙ): |z|=1} 放入紧环面，取 Hausdorff 收敛子列到闭子群 H。连续函数 ∏|1−wᵢ| 的最大值在该极限上等于下确界。H 的消去格是 Zⁿ 的有限生成子群。每个生成特征在 H 上恒等于 1，而它在 H_j 上的像只能是整圆或 {1}，故该特征对足够大的 j 也消去 H_j。由环面特征分离，最终 H_j⊆H，此时其最大值等于下确界。 覆盖 I.22 后半句，并经作者 1964 年重述确认。精确保留每个幂的起始阈值。原先估计 f(n) 精确增长阶的广义提问另有出处。 7D56 的否证与本命题相容。Belov–Konyagin 给出的 log f(n)=O((log n)^4) 仍容许 log f(n)/log n→∞。Tang 定理 1.2 的 2√n 保证低于所需任意固定正整数幂。本批核到的材料没有完整书面解答。",
+  "source_digest": "3efa186c044fa7b0ffd8d4fec0569ad24504ca7dce4c113403b59e3fc652a31b",
+  "target_id": "proposition"
+}
